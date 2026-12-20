@@ -559,10 +559,10 @@ const Drill = (() => {
       <h2 class="practice-section-title">Choose a skill</h2>
       <div class="practice-list cw-card">
         <button class="practice-row" onclick="Drill.moments()"><span class="practice-icon">🎧</span><span><b>Listening</b><small>Understand spoken phrases in context</small></span><span class="practice-arrow">›</span></button>
-        <button class="practice-row" onclick="Practice.openReview()"><span class="practice-icon">▣</span><span><b>Vocabulary</b><small>Recall words and expressions you have saved</small></span><span class="practice-arrow">›</span></button>
+        <button class="practice-row" onclick="Drill.flash()"><span class="practice-icon">▣</span><span><b>Vocabulary</b><small>Recall words and expressions you have saved</small></span><span class="practice-arrow">›</span></button>
         <button class="practice-row" onclick="${nextScene ? 'Drill.scene('+next+')' : 'Drill.moments()'}"><span class="practice-icon">↗</span><span><b>Build a response</b><small>Choose a natural response in a short situation</small></span><span class="practice-arrow">›</span></button>
         <button class="practice-row" onclick="Practice.openSpeak()"><span class="practice-icon">♩</span><span><b>Speaking (optional)</b><small>Listen and practise saying a phrase aloud</small></span><span class="practice-arrow">›</span></button>
-        <button class="practice-row" onclick="Practice.openReview()"><span class="practice-icon">↻</span><span><b>Review</b><small>${saved.length ? due+' saved words available to review' : 'Save words during lessons to build a review set'}</small></span><span class="practice-arrow">›</span></button>
+        <button class="practice-row" onclick="Drill.flash()"><span class="practice-icon">↻</span><span><b>Review</b><small>${saved.length ? due+' saved words available to review' : 'Save words during lessons to build a review set'}</small></span><span class="practice-arrow">›</span></button>
       </div>
       <h2 class="practice-section-title">Conversation practice</h2>
       <div class="practice-list cw-card">
