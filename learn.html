@@ -620,6 +620,8 @@ const Learn = {
 
     this.bindFilters();
     this.render();
+    const requestedLesson = new URLSearchParams(location.search).get('lesson');
+    if (requestedLesson) this.startLesson(requestedLesson);
   },
 
     setGreeting() {
@@ -727,12 +729,17 @@ const Learn = {
   },
 
   render() {
-    this.renderStats();
-    this.renderHeritage();
-    this.renderFocus();
     this.renderContinue();
-    this.renderProgress();
-    this.renderLevels();
+    this.renderRecent();
+  },
+
+  renderRecent() {
+    const host = document.getElementById('recent-activity');
+    if (!host) return;
+    const completed = Curriculum.completedLessonIds(this.progress || {});
+    if (!completed.length) { host.textContent = 'Your recent learning will appear here.'; return; }
+    const lesson = this.lessons.find(x => completed.includes(x.id) || completed.includes(x.levelNumber));
+    host.textContent = lesson ? (lesson.topic || lesson.title) + ' · Completed' : completed.length + ' activities completed';
   },
 
   renderStats() {
@@ -763,36 +770,18 @@ const Learn = {
   renderContinue() {
     const cont = document.getElementById('continue-card');
     if (!cont) return;
-
     const next = Curriculum.nextIncompleteLesson(this.curriculum, this.progress);
     const focused = this.getFocusRecommendation();
     const lesson = focused || next;
+    const lang = CW_CONFIG.LANGUAGES[State.currentLanguage] || {};
+    const image = 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1100&q=85';
     if (!lesson) {
-      cont.innerHTML = `<div class="empty-note"><strong>You've reached the end.</strong>More lessons are on the way.</div>`;
+      cont.innerHTML = '<div class="next-image" style="background-image:url('+image+')"></div><div class="next-content"><div class="next-eyebrow">YOUR NEXT STEP</div><div class="next-title">More learning is on the way.</div><div class="next-desc">Explore your language and revisit anything you have learned.</div><button class="next-action" onclick="Nav.go(\'explore\')">Explore your language →</button></div>';
       return;
     }
-
-    const langCfg = CW_CONFIG.LANGUAGES[State.currentLanguage];
-    const isFocused = Boolean(focused);
-    const focusName = this.focusOptions[this.getFocus()]?.label;
-    cont.innerHTML = `
-      <div class="continue-row">
-        <div class="continue-emoji">${langCfg.emoji}</div>
-        <div class="continue-body">
-          <div class="continue-eyebrow">${isFocused ? 'Suggested for your focus' : 'Continue your journey'}</div>
-          <div class="continue-title">${esc(lesson.topic || lesson.title)}</div>
-          <div class="continue-desc">${esc((lesson.description || '').slice(0, 100))}</div>
-          <div class="continue-meta">
-            <span>⏱ ${esc(lesson.estimatedTime || '15 min')}</span>
-            <span>⭐ ${lesson.xpReward || 25} XP</span>
-            <span>📊 ${esc(lesson.difficulty || 'Beginner')}</span>
-          </div>
-          ${isFocused ? `<div class="lesson-card-state">Chosen around: ${esc(focusName)}</div>` : ''}
-        </div>
-      </div>
-      <button class="btn btn-block" onclick="Learn.startLesson('${lesson.id}')">
-        ${isFocused ? 'Start suggested lesson' : 'Continue learning'} →
-      </button>`;
+    const title = lesson.topic || lesson.title || 'Continue learning';
+    const desc = (lesson.description || lesson.subTopic || 'Build confidence with useful expressions and everyday conversations.').slice(0,145);
+    cont.innerHTML = '<div class="next-image" style="background-image:url('+image+')"></div><div class="next-content"><div class="next-eyebrow">YOUR NEXT STEP</div><div class="next-title">'+esc(title)+'</div><div class="next-desc">'+esc(desc)+'</div><div class="next-meta"><span>◷ '+esc(lesson.estimatedTime || 'Activity')+'</span><span>★ '+(lesson.xpReward || 25)+' XP</span><span>'+esc(lang.name || '')+'</span></div><button class="next-action" onclick="Learn.startLesson(\''+lesson.id+'\')">Continue learning →</button></div>';
   },
 
   renderProgress() {
