@@ -49,19 +49,19 @@
       "name": "Learn",
       "short_name": "Learn",
       "description": "Continue your lessons",
-      "url": "/learn.html"
+      "url": "/app.html"
     },
     {
-      "name": "Practice with Timmy",
-      "short_name": "Timmy",
-      "description": "Chat with Timmy",
-      "url": "/practice.html"
+      "name": "Practice",
+      "short_name": "Practice",
+      "description": "Build your language skills",
+      "url": "/app.html"
     },
     {
-      "name": "Community",
-      "short_name": "Community",
-      "description": "Pods and language exchange",
-      "url": "/community.html"
+      "name": "Explore",
+      "short_name": "Explore",
+      "description": "Explore language topics",
+      "url": "/app.html"
     },
     {
       "name": "Profile",
