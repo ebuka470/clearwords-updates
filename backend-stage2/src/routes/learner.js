@@ -41,33 +41,22 @@ router.patch('/profile', async (req, res) => {
 
 router.post('/evidence', async (req, res) => {
   try {
-    const { language, skill, activityId, evidenceType, score, itemCount = 1, contentReviewStatus = 'provisional' } = req.body;
-    if (!LANGUAGES.has(language) || !SKILLS.has(skill) || !activityId || !['assessment','lesson','review','practice'].includes(evidenceType) || !Number.isFinite(score) || score < 0 || score > 100) {
+    const { language, skill, activityId, evidenceType, score, itemCount = 1 } = req.body;
+    if (!LANGUAGES.has(language) || !SKILLS.has(skill) || !activityId ||
+        !['assessment','lesson','review','practice'].includes(evidenceType) ||
+        !Number.isFinite(score) || score < 0 || score > 100) {
       return res.status(400).json({ error: 'Invalid evidence payload' });
     }
     const profile = await getOrCreate(req, language);
+    // Client-provided review flags and scores are not trusted as proof of verified content.
+    // Until a server-side answer verifier is attached to each lesson activity, store lesson
+    // evidence as provisional only. The adaptive assessment route verifies answers server-side.
     const evidence = await SkillEvidence.create({
       userId: req.userId, profileId: req.profileId || null, language, skill, activityId,
       evidenceType, score, itemCount: Math.max(1, Math.min(100, Number(itemCount) || 1)),
-      contentReviewStatus: contentReviewStatus === 'verified' ? 'verified' : 'provisional'
+      contentReviewStatus: 'provisional'
     });
-    // Provisional content is stored for traceability but never changes the official skill estimate.
-    if (evidence.contentReviewStatus === 'verified') {
-      const current = profile.skills.get ? profile.skills.get(skill) : profile.skills[skill];
-      const count = current?.evidenceCount || 0;
-      const prior = current?.score;
-      const next = prior == null ? score : Math.round(prior * 0.7 + score * 0.3);
-      profile.set('skills.' + skill, {
-        score: next,
-        confidence: count + 1 >= 8 ? 'high' : count + 1 >= 4 ? 'medium' : 'low',
-        evidenceCount: count + 1,
-        lastAssessedAt: new Date(),
-        lastEvidenceType: evidenceType
-      });
-      profile.assessmentStatus = 'provisional';
-      await profile.save();
-    }
-    res.status(201).json({ saved: true, profile, evidenceId: evidence._id });
+    res.status(201).json({ saved: true, provisional: true, profile, evidenceId: evidence._id });
   } catch (error) { res.status(500).json({ error: 'Could not save skill evidence' }); }
 });
 
