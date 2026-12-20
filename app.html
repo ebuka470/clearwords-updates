@@ -79,7 +79,7 @@ const App={
   this.applyTheme();
   this.renderIdentity();
   await this.loadData();
-  if(!this.profile().diagnosticDone) this.startDiagnostic();
+  if(this.lessons.length && !this.profile().languages?.[this.lang]?.diagnosticDone) this.startDiagnostic();
   this.go('learn');
   window.addEventListener('cw:auth-expired',()=>location.replace('/onboarding.html'));
  },
@@ -128,7 +128,7 @@ const App={
  },
  outcomeTitle(l){return l.topic||l.title||'Continue learning'},
  abilitySummary(){
-  const p=this.profile(),s=p.languages?.[this.lang]?.skills||p.skills||{};
+  const p=this.profile(),s=p.languages?.[this.lang]?.skills||{};
   return [
    {key:'listening',name:'Listening',icon:'◖',desc:'Understanding spoken language.'},
    {key:'vocabulary',name:'Vocabulary',icon:'▤',desc:'Recognising and recalling words.'},
@@ -218,7 +218,7 @@ const App={
  logout(){Auth.clear();location.replace('/onboarding.html')},
  startDiagnostic(){
   const pool=this.lessons.flatMap(l=>(l.vocabulary||[]).map(v=>v)).filter(v=>v.word&&v.translation);
-  if(pool.length<3){this.saveProfile({diagnosticDone:true});return}
+  if(pool.length<3){this.toast('There is not enough vocabulary content to run the starting check yet.');return}
   const steps=[{type:'diagIntro'}];
   pool.slice(0,4).forEach((v,i)=>{const distractors=pool.filter(x=>x.translation!==v.translation).slice(i,i+3).map(x=>x.translation);steps.push({type:'diagnosticQuestion',item:v,options:[v.translation,...distractors].sort(()=>Math.random()-.5)})});
   this.showActivity({title:'Quick starting check',diagnostic:true,steps});
@@ -264,7 +264,7 @@ const App={
    const qs=a.steps.filter(s=>s.type==='diagnosticQuestion');
    const correct=qs.reduce((n,q,i)=>n+(q.options[this.answers[i+1]]===q.item.translation?1:0),0);
    const status=correct>=3?'Developing':correct>=1?'Building':'Starting';
-   this.saveProfile({diagnosticDone:true,skills:{listening:{status:'Not assessed'},vocabulary:{status:status,evidenceCount:qs.length,correct:correct,confidence:'low'},sentence:{status:'Not assessed'},speaking:{status:'Not assessed'},reading:{status:'Not assessed'},writing:{status:'Not assessed'}}});
+   const previous=this.profile(),languages={...(previous.languages||{})};languages[this.lang]={...(languages[this.lang]||{}),diagnosticDone:true,diagnosticDate:new Date().toISOString(),skills:{listening:{status:'Not assessed'},vocabulary:{status:status,evidenceCount:qs.length,correct:correct,confidence:'low'},sentence:{status:'Not assessed'},speaking:{status:'Not assessed'},reading:{status:'Not assessed'},writing:{status:'Not assessed'}}};this.saveProfile({languages});
    this.renderAll();this.closeOverlay();this.toast('Your starting point is ready');return;
   }
   if(a.lesson){
