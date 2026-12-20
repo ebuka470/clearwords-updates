@@ -767,7 +767,8 @@ const Learn = {
     }
     const title = lesson.topic || lesson.title || 'Continue learning';
     const desc = (lesson.description || lesson.subTopic || 'Build confidence with useful expressions and everyday conversations.').slice(0,145);
-    cont.innerHTML = '<div class="next-image" style="background-image:url('+image+')"></div><div class="next-content"><div class="next-eyebrow">YOUR NEXT STEP</div><div class="next-title">'+esc(title)+'</div><div class="next-desc">'+esc(desc)+'</div><div class="next-meta"><span>◷ '+esc(lesson.estimatedTime || 'Activity')+'</span><span>★ '+(lesson.xpReward || 25)+' XP</span><span>'+esc(lang.name || '')+'</span></div><button class="next-action" onclick="Learn.startLesson(\''+lesson.id+'\')">Continue learning →</button></div>';
+    const meta = lesson.estimatedTime ? '<div class="next-meta"><span>◷ '+esc(lesson.estimatedTime)+'</span><span>'+esc(lang.name || '')+'</span></div>' : (lang.name ? '<div class="next-meta"><span>'+esc(lang.name)+'</span></div>' : '');
+    cont.innerHTML = '<div class="next-image" style="background-image:url('+image+')"></div><div class="next-content"><div class="next-eyebrow">YOUR NEXT STEP</div><div class="next-title">'+esc(title)+'</div><div class="next-desc">'+esc(desc)+'</div>'+meta+'<button class="next-action" onclick="Learn.startLesson(\\''+lesson.id+'\\')">Continue learning →</button></div>';
   },
 
   renderProgress() {
