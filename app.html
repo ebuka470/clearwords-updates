@@ -254,9 +254,11 @@ const App={
   else if(step.type==='chooseLanguage')html=`<div class="eyebrow">LANGUAGE</div><h1>What do you want to learn?</h1><p class="muted">Choose the language for this learning space. You can switch again later.</p>${step.choices.map(c=>'<button class="option" onclick="App.chooseLanguage(\''+c.key+'\')">'+this.esc(c.name)+(c.key===this.lang?' · Current':'')+'</button>').join('')}`;
   else if(step.type==='goals')html=`<div class="eyebrow">YOUR GOALS</div><h1>What would you like to do?</h1><p class="muted">Choose the outcomes that matter most to you.</p>${step.choices.map(c=>'<button class="option '+((this.profile().goals||[]).includes(c)?'selected':'')+'" onclick="App.toggleGoal(this,\''+this.js(c)+'\')">'+this.esc(c)+'</button>').join('')}`;
   body.innerHTML=html;
-  document.getElementById('activityNext').textContent=this.activityIndex===n-1?'Finish':'Continue';
+  const nextButton=document.getElementById('activityNext');
+  nextButton.textContent=this.activityIndex===n-1?'Finish':'Continue';
+  nextButton.disabled=step.type==='diagnosticQuestion'&&this.answers[this.activityIndex]===undefined;
  },
- selectOption(el,i){el.parentElement.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');this.answers[this.activityIndex]=i},
+ selectOption(el,i){el.parentElement.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');this.answers[this.activityIndex]=i;document.getElementById('activityNext').disabled=false},
  async nextActivity(){
   if(!this.activity)return;
   if(this.activityIndex<this.activity.steps.length-1){this.activityIndex++;this.renderActivityStep();return}
