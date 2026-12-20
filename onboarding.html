@@ -602,6 +602,10 @@ input, textarea { font-family: inherit; }
 /* ============================================================
    ONBOARDING FLOW
    ============================================================ */
+function cwPostAuthTarget() {
+  const requested = new URLSearchParams(location.search).get('next') || '';
+  return requested.startsWith('/v2/') && !requested.startsWith('//') ? requested : 'learn.html';
+}
 const Onb = {
   // Local onboarding state — persisted so a user who reloads mid-flow
   // doesn't lose their answers.
@@ -621,7 +625,7 @@ const Onb = {
     State.setTheme(State.theme);
 
     if (Auth.isLoggedIn()) {
-      location.replace('learn.html');
+      location.replace(cwPostAuthTarget());
       return;
     }
 
@@ -970,7 +974,7 @@ const Onb = {
       try { localStorage.removeItem('cw_onboarding_partial'); } catch {}
       showToast('Welcome to ClearWords! 🎉', 'success');
 
-      setTimeout(() => { location.replace('learn.html'); }, 400);
+      setTimeout(() => { location.replace(cwPostAuthTarget()); }, 400);
     } catch (err) {
       console.error('Signup failed:', err);
       btn.disabled = false;
@@ -1020,7 +1024,7 @@ const Onb = {
       const res = await cwLogin(email, password);
       if (!res || !res.token) throw new Error('Unexpected login response');
       showToast('Welcome back!', 'success');
-      setTimeout(() => { location.replace('learn.html'); }, 300);
+      setTimeout(() => { location.replace(cwPostAuthTarget()); }, 300);
     } catch (err) {
       console.error('Login failed:', err);
       btn.disabled = false;
