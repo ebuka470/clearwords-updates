@@ -285,7 +285,11 @@ body{-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="redesign.css">
-</head>
+<style>
+.practice-intro h1{font-size:27px;letter-spacing:-.7px;margin:4px 0 7px}.practice-intro p{font-size:14px;line-height:1.45;color:var(--cw-muted);margin:0 0 18px}
+.practice-recommend{padding:17px;margin-bottom:23px;position:relative}.recommend-label{font-size:10px;font-weight:800;letter-spacing:.5px;color:#99722D;margin-bottom:10px}.recommend-title{font-size:18px;font-weight:750;letter-spacing:-.25px;margin-bottom:5px}.recommend-copy{font-size:13px;color:var(--cw-muted);line-height:1.4;max-width:78%;margin-bottom:13px}.practice-start{position:absolute;right:15px;bottom:16px;border:0;border-radius:10px;background:var(--cw-blue);color:white;font-size:13px;font-weight:700;padding:10px 15px}
+.practice-section-title{font-size:17px;margin:20px 1px 10px}.practice-list{overflow:hidden}.practice-row{display:flex;align-items:center;gap:12px;width:100%;min-height:65px;padding:10px 13px;border:0;border-bottom:1px solid var(--cw-border);background:transparent;text-align:left;color:var(--cw-ink)}.practice-row:last-child{border-bottom:0}.practice-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(0,80,200,.08);color:var(--cw-blue);font-size:17px;flex:0 0 34px}.practice-row>span:nth-child(2){flex:1;min-width:0}.practice-row b{display:block;font-size:14px}.practice-row small{display:block;color:var(--cw-muted);font-size:12px;margin-top:3px;line-height:1.35}.practice-arrow{font-size:22px;color:var(--cw-muted)}.practice-empty{padding:17px;color:var(--cw-muted);font-size:13px}
+</style></head>
 <body>
 
 <header id="cw-header"></header>
@@ -525,59 +529,45 @@ const Drill = (() => {
     draw();
   }
 
-  /* ----- Practice home ----- */
+  /* ----- Practice home: skill-first layout ----- */
   async function render() {
     const root = $('home-root'); if (!root || !window.State || !State.currentLanguage) return;
-    const d = await data(); if (!d) { root.innerHTML = `<div class="empty-note"><strong>Coming soon</strong>Practice for ${esc(LN())} is on the way.</div>`; return; }
+    const d = await data();
+    const saved = deck();
+    if (!d) {
+      root.innerHTML = '<div class="cw-card" style="padding:18px"><b>Practice material is being prepared</b><p style="font-size:13px;color:var(--cw-muted)">We will show practice activities when reviewed material is available for this language.</p></div>';
+      return;
+    }
     cur = d;
-    const pr = await progress(), cards = deck(), st = stats(cards, pr.srs);
-    const dr = pr.days[today()] || { m: 0, s: 0, c: 0 };
-    const sc = d.scenes || [], open = sc.map(s => doneLv(s.after));
-    const fin = sc.map(s => !!((pr.sceneDone && pr.sceneDone[s.id]) || (pr.scenes[s.id] || 0) > 0));
-    const completedScenes = fin.filter(Boolean).length;
-    const unlockedScenes = open.filter(Boolean).length;
-    let next = sc.findIndex((s, i) => open[i] && !fin[i]);
-    const allDone = next < 0 && unlockedScenes > 0;
-    if (next < 0) next = sc.findIndex((s, i) => open[i]);
-    const nextScene = next >= 0 && open[next] ? sc[next] : null;
-    const pool = d.moments.filter(m => doneLv(m.after)).length;
-    const words = cards.length;
-    const rows = [
-      { ico: '🎯', t: 'Daily Moments', sub: `${Math.min(5, dr.m)}/5 responses today · ${pool} situations unlocked`, ok: dr.m >= 5, go: 'Drill.moments()' }
-    ];
-    if (nextScene) rows.push({ ico: nextScene.emoji || '🎬', t: (allDone ? 'Replay: ' : 'Next scene: ') + nextScene.title, sub: allDone ? 'All available scenes completed' : `After Level ${nextScene.lvl} · ${nextScene.topic}`, ok: (dr.s || 0) >= 1, go: `Drill.scene(${next})` });
-    if (cards.length && st.due + st.fresh > 0) rows.push({ ico: '🗂️', t: 'Flashcards', sub: `${st.due} due · ${Math.min(6, st.fresh)} new available`, ok: (dr.c || 0) >= 5, go: 'Drill.flash()' });
-    const got = rows.filter(r => r.ok).length;
-    const dailyPct = rows.length ? Math.round(got / rows.length * 100) : 0;
-    const streak = State.effectiveStreak(State.progress || {});
-    const scenePct = sc.length ? Math.round(completedScenes / sc.length * 100) : 0;
-    const savedLabel = words === 1 ? 'word saved' : 'words saved';
-    const pathIntro = nextScene
-      ? (allDone ? 'You have completed every currently unlocked scene. Revisit one to strengthen your replies.' : `Next up: ${nextScene.title}. Complete it to add another conversation to your journey.`)
-      : 'Complete a lesson to unlock your first conversation scene.';
+    const pr = await progress(), st = stats(saved, pr.srs);
+    const scenes = d.scenes || [];
+    const unlocked = scenes.map((s,i)=>doneLv(s.after));
+    const finished = scenes.map(s=>!!((pr.sceneDone&&pr.sceneDone[s.id])||(pr.scenes[s.id]||0)>0));
+    let next = scenes.findIndex((s,i)=>unlocked[i]&&!finished[i]);
+    if(next<0)next=scenes.findIndex((s,i)=>unlocked[i]);
+    const nextScene = next>=0?scenes[next]:null;
+    const lang = esc(LN());
+    const due = st.due + st.fresh;
     root.innerHTML = `
-      <div class="stat-row">
-        <div class="stat-tile"><div class="stat-ico">🔥</div><div class="stat-val">${streak}</div><div class="stat-lbl">Day streak</div><small class="stat-detail">Consecutive learning days</small></div>
-        <div class="stat-tile"><div class="stat-ico">🎬</div><div class="stat-val">${completedScenes}/${sc.length}</div><div class="stat-lbl">Scenes done</div><small class="stat-detail">Conversations completed</small></div>
-        <div class="stat-tile"><div class="stat-ico">⭐</div><div class="stat-val">${words}</div><div class="stat-lbl">Saved words</div><small class="stat-detail">${esc(savedLabel)} in ${esc(LN())}</small></div>
+      <section class="practice-intro"><h1>Practice</h1><p>Work on the part of the language you want to improve.</p></section>
+      <section class="practice-recommend cw-card">
+        <div class="recommend-label">✦ RECOMMENDED FOR YOU</div>
+        <div class="recommend-title">Listening: common phrases</div>
+        <div class="recommend-copy">Build confidence hearing everyday expressions in ${lang}.</div>
+        <button class="practice-start" onclick="Drill.moments()">Start →</button>
+      </section>
+      <h2 class="practice-section-title">Choose a skill</h2>
+      <div class="practice-list cw-card">
+        <button class="practice-row" onclick="Drill.moments()"><span class="practice-icon">🎧</span><span><b>Listening</b><small>Understand spoken phrases in context</small></span><span class="practice-arrow">›</span></button>
+        <button class="practice-row" onclick="Practice.openReview()"><span class="practice-icon">▣</span><span><b>Vocabulary</b><small>Recall words and expressions you have saved</small></span><span class="practice-arrow">›</span></button>
+        <button class="practice-row" onclick="${nextScene ? 'Drill.scene('+next+')' : 'Drill.moments()'}"><span class="practice-icon">↗</span><span><b>Build a response</b><small>Choose a natural response in a short situation</small></span><span class="practice-arrow">›</span></button>
+        <button class="practice-row" onclick="Practice.openSpeak()"><span class="practice-icon">♩</span><span><b>Speaking (optional)</b><small>Listen and practise saying a phrase aloud</small></span><span class="practice-arrow">›</span></button>
+        <button class="practice-row" onclick="Practice.openReview()"><span class="practice-icon">↻</span><span><b>Review</b><small>${saved.length ? due+' saved words available to review' : 'Save words during lessons to build a review set'}</small></span><span class="practice-arrow">›</span></button>
       </div>
-      <div class="card progress-overview">
-        <div class="progress-overview-head"><div><div class="progress-overview-title">Your conversation journey</div><div class="progress-overview-copy">${esc(pathIntro)}</div></div><div class="progress-overview-count">${completedScenes}/${sc.length}</div></div>
-        <div class="progress-track" role="progressbar" aria-label="Conversation scenes completed" aria-valuemin="0" aria-valuemax="${sc.length}" aria-valuenow="${completedScenes}"><i style="width:${scenePct}%"></i></div>
-        <div class="progress-foot"><span>${unlockedScenes} of ${sc.length} scenes unlocked</span><span>${scenePct}% completed</span></div>
-      </div>
-      <div class="card today"><div class="today-h"><b>Today's practice</b><span>${got}/${rows.length} complete</span></div>
-        <div class="today-summary">${got === rows.length ? 'You have completed today’s suggested activities.' : 'A little practice goes a long way. Pick up where you left off.'}</div>
-        ${rows.map(r => `<button class="today-row${r.ok ? ' ok' : ''}" onclick="${r.go}"><span class="today-ico">${r.ok ? '✓' : r.ico}</span><span class="today-body"><b>${esc(r.t)}</b><small>${esc(r.sub)}</small></span><span class="method-chev">›</span></button>`).join('')}
-        <div class="progress-track" style="margin:10px 2px 4px"><i style="width:${dailyPct}%"></i></div>
-      </div>
-      <div class="section-h">Your path</div>
-      <div class="path">${sc.map((s, i) => { const k = !open[i] ? 'locked' : fin[i] ? 'done' : 'open';
-        return `<button class="path-node ${k}${open[i] && i === next && !fin[i] ? ' next' : ''}" onclick="Drill.scene(${i})"><div class="path-dot">${k === 'locked' ? '🔒' : k === 'done' ? '✓' : s.emoji}</div><div class="path-body"><div class="path-title">${esc(s.title)}</div><div class="path-sub">${k === 'locked' ? `Unlocks after Level ${s.lvl} · ` : `After Level ${s.lvl} · `}${esc(s.topic)}</div>${fin[i] ? `<div class="path-stars">${stars(pr.scenes[s.id] || 0, s)}</div>` : ''}</div></button>`; }).join('')}</div>
-      <div class="section-h">Speak &amp; review</div>
-      <div class="set-group">
-        <button class="method-card tint-terracotta" onclick="Practice.openSpeak()"><div class="method-icon">🎤</div><div class="method-body"><div class="method-title">Pronunciation practice</div><div class="method-desc">Listen, then repeat</div></div><div class="method-chev">›</div></button>
-        <button class="method-card" onclick="Practice.openReview()"><div class="method-icon">⭐</div><div class="method-body"><div class="method-title">Saved words</div><div class="method-desc">${words ? `${words} word${words === 1 ? '' : 's'} saved in ${esc(LN())}` : 'Save words in lessons to review them here'}</div></div><div class="method-chev">›</div></button>
+      <h2 class="practice-section-title">Conversation practice</h2>
+      <div class="practice-list cw-card">
+        ${nextScene ? '<button class="practice-row" onclick="Drill.scene('+next+')"><span class="practice-icon">▣</span><span><b>'+esc(nextScene.title)+'</b><small>'+esc(nextScene.topic||'Practise a real-life conversation')+'</small></span><span class="practice-arrow">›</span></button>' : '<div class="practice-empty">Complete a lesson to unlock your first conversation scene.</div>'}
+        <button class="practice-row" onclick="Drill.moments()"><span class="practice-icon">◷</span><span><b>Daily Moments</b><small>Short responses in everyday situations</small></span><span class="practice-arrow">›</span></button>
       </div>`;
   }
   return { render, flash, moments, scene, play, exit, a: (n, x) => H[n] && H[n](x) };
