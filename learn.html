@@ -443,7 +443,23 @@ img, svg { display: block; max-width: 100%; }
   font-size: 13px; font-weight: 700; white-space: nowrap;
   color: var(--text-2);
 }
+
 .chip.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+/* Stage 2: personalised learning, using the existing ClearWords app language */
+.focus-card { margin: 14px 0 12px; padding: 16px; }
+.focus-heading { font-size: 15px; font-weight: 800; }
+.focus-copy { color: var(--text-2); font-size: 13px; margin-top: 3px; line-height: 1.45; }
+.focus-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.focus-option {
+  border: 1.5px solid var(--border); background: var(--bg-elev); color: var(--text-2);
+  border-radius: var(--radius-full); padding: 9px 12px; min-height: 38px;
+  font: 700 12.5px/1.2 inherit; white-space: nowrap;
+}
+.focus-option.active { color: #fff; background: var(--brand); border-color: var(--brand); }
+.focus-footnote { margin-top: 10px; color: var(--text-3); font-size: 11.5px; }
+.explore-copy { color: var(--text-2); font-size: 13px; margin: -5px 4px 10px; }
+.lesson-card-state { font-size: 11px; color: var(--text-3); font-weight: 700; margin-top: 4px; }
 
 @media (max-width: 380px) {
   .word-term { font-size: 26px; }
@@ -475,6 +491,18 @@ img, svg { display: block; max-width: 100%; }
 
   <div id="heritage-nudge"></div>
 
+  <section class="card focus-card" aria-label="Your learning focus">
+    <div class="focus-heading">What would you like to feel more confident doing?</div>
+    <p class="focus-copy">Choose what matters to you. ClearWords will suggest a relevant lesson, while keeping every lesson open to explore.</p>
+    <div class="focus-options" id="focus-options">
+      <button class="focus-option" data-focus="family" onclick="Learn.setFocus('family')">Family conversations</button>
+      <button class="focus-option" data-focus="everyday" onclick="Learn.setFocus('everyday')">Everyday situations</button>
+      <button class="focus-option" data-focus="speaking" onclick="Learn.setFocus('speaking')">Speaking confidence</button>
+      <button class="focus-option" data-focus="understanding" onclick="Learn.setFocus('understanding')">Understand more</button>
+    </div>
+    <div class="focus-footnote" id="focus-footnote">You can change this whenever your priorities change.</div>
+  </section>
+
   <div class="card card-tint-primary continue-card" id="continue-card">
     <div class="skel skel-row w-40"></div>
     <div class="skel skel-row w-70"></div>
@@ -486,17 +514,17 @@ img, svg { display: block; max-width: 100%; }
     <div class="skel skel-block" style="margin-top: 12px; height: 8px;"></div>
   </div>
 
-  <button class="custom-trigger" onclick="Learn.openCustomLesson()">
-    <span class="left">⚡ <span>Create an instant lesson</span></span>
+  <button class="custom-trigger" onclick="document.getElementById('level-list').scrollIntoView({behavior:'smooth',block:'start'})">
+    <span class="left">⌕ <span>Explore all lessons</span></span>
     <span style="color: var(--text-3); font-size: 20px;">›</span>
   </button>
 
-  <div class="section-h">Your journey</div>
+  <div class="section-h">Explore your language</div>
+  <p class="explore-copy">No fixed order. Choose a topic that feels useful today.</p>
   <div class="chip-row" id="level-filters">
-    <button class="chip active" data-f="all">All</button>
-    <button class="chip" data-f="in-progress">In progress</button>
+    <button class="chip active" data-f="all">All lessons</button>
+    <button class="chip" data-f="in-progress">Up next</button>
     <button class="chip" data-f="completed">Completed</button>
-    <button class="chip" data-f="locked">Locked</button>
   </div>
 
   <div class="level-list set-group" id="level-list">
@@ -633,6 +661,62 @@ const Learn = {
         this.renderLevels();
       });
     });
+    this.renderFocus();
+  },
+
+  focusOptions: {
+    family: { label: 'Family conversations', tags: ['family','home','household','relationships','greetings','culture','introduction','introductions','visits'] },
+    everyday: { label: 'Everyday situations', tags: ['food','market','directions','needs','routine','shopping','school','numbers','ordering','requests','daily'] },
+    speaking: { label: 'Speaking confidence', tags: ['introduction','greetings','dialogue','requests','apologies','conversation','exiting','farewells','questions','social'] },
+    understanding: { label: 'Understand more', tags: ['vocabulary','listening','grammar','questions','responses','numbers','colours','describing','comprehension'] }
+  },
+
+  getFocus() {
+    try { return localStorage.getItem('cw_focus_' + State.currentLanguage) || ''; }
+    catch { return ''; }
+  },
+
+  setFocus(focus) {
+    if (!this.focusOptions[focus]) return;
+    try { localStorage.setItem('cw_focus_' + State.currentLanguage, focus); } catch {}
+    this.renderFocus();
+    this.renderContinue();
+    showToast('Learning focus updated.', 'success');
+  },
+
+  renderFocus() {
+    const selected = this.getFocus();
+    document.querySelectorAll('#focus-options .focus-option').forEach(btn => {
+      const active = btn.dataset.focus === selected;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    const note = document.getElementById('focus-footnote');
+    if (note) note.textContent = selected
+      ? 'Your focus: ' + this.focusOptions[selected].label + '. Change it whenever you like.'
+      : 'You can change this whenever your priorities change.';
+  },
+
+  getFocusRecommendation() {
+    if (!this.curriculum) return null;
+    const focus = this.getFocus();
+    const config = this.focusOptions[focus];
+    if (!config) return null;
+    const completed = Curriculum.completedLessonIds(this.progress);
+    const candidates = (this.lessons || []).filter(lesson =>
+      !completed.includes(lesson.id) && !completed.includes(lesson.levelNumber)
+    );
+    const score = lesson => {
+      const searchable = [
+        lesson.title, lesson.topic, lesson.subTopic, lesson.description,
+        ...(lesson.tags || []), ...(lesson.learningObjectives || [])
+      ].join(' ').toLowerCase();
+      return config.tags.reduce((total, tag) => total + (searchable.includes(tag) ? 1 : 0), 0);
+    };
+    return candidates
+      .map((lesson, index) => ({ lesson, score: score(lesson), index }))
+      .filter(item => item.score > 0)
+      .sort((a, b) => b.score - a.score || a.index - b.index)[0]?.lesson || null;
   },
 
   renderProgressSkeleton() {
@@ -693,29 +777,33 @@ const Learn = {
     if (!cont) return;
 
     const next = Curriculum.nextIncompleteLesson(this.curriculum, this.progress);
-    if (!next) {
-      cont.innerHTML = `<div class="empty-note"><strong>You've reached the end.</strong>More levels are on the way.</div>`;
+    const focused = this.getFocusRecommendation();
+    const lesson = focused || next;
+    if (!lesson) {
+      cont.innerHTML = `<div class="empty-note"><strong>You've reached the end.</strong>More lessons are on the way.</div>`;
       return;
     }
 
     const langCfg = CW_CONFIG.LANGUAGES[State.currentLanguage];
-
+    const isFocused = Boolean(focused);
+    const focusName = this.focusOptions[this.getFocus()]?.label;
     cont.innerHTML = `
       <div class="continue-row">
         <div class="continue-emoji">${langCfg.emoji}</div>
         <div class="continue-body">
-          <div class="continue-eyebrow">Continue journey</div>
-          <div class="continue-title">Level ${next.levelNumber} · ${esc(next.title)}</div>
-          <div class="continue-desc">${esc((next.description || '').slice(0, 90))}</div>
+          <div class="continue-eyebrow">${isFocused ? 'Suggested for your focus' : 'Continue your journey'}</div>
+          <div class="continue-title">${esc(lesson.topic || lesson.title)}</div>
+          <div class="continue-desc">${esc((lesson.description || '').slice(0, 100))}</div>
           <div class="continue-meta">
-            <span>⏱ ${esc(next.estimatedTime || '15 min')}</span>
-            <span>⭐ ${next.xpReward || 25} XP</span>
-            <span>📊 ${esc(next.difficulty || 'Beginner')}</span>
+            <span>⏱ ${esc(lesson.estimatedTime || '15 min')}</span>
+            <span>⭐ ${lesson.xpReward || 25} XP</span>
+            <span>📊 ${esc(lesson.difficulty || 'Beginner')}</span>
           </div>
+          ${isFocused ? `<div class="lesson-card-state">Chosen around: ${esc(focusName)}</div>` : ''}
         </div>
       </div>
-      <button class="btn btn-block" onclick="Learn.startLesson('${next.id}')">
-        Start lesson →
+      <button class="btn btn-block" onclick="Learn.startLesson('${lesson.id}')">
+        ${isFocused ? 'Start suggested lesson' : 'Continue learning'} →
       </button>`;
   },
 
@@ -752,29 +840,20 @@ const Learn = {
 
   renderLevels() {
     const list = document.getElementById('level-list');
-    if (!list) return;
-    if (!this.curriculum) return;
+    if (!list || !this.curriculum) return;
 
     const completed = Curriculum.completedLessonIds(this.progress);
     const currentLevel = this.progress?.currentLevel || this.computeLevel(completed.length);
     const f = this.activeFilter;
-
     const rows = [];
+
     for (const lvl of this.curriculum.levels) {
       for (const lesson of lvl.lessons) {
         const done = completed.includes(lesson.id) || completed.includes(lesson.levelNumber);
-        const unlocked = lvl.level <= currentLevel;
-        const inProgress = unlocked && !done && lvl.level === currentLevel;
-
-        let state = 'locked';
-        if (done) state = 'completed';
-        else if (unlocked) state = 'unlocked';
-
+        const inProgress = !done && lvl.level === currentLevel;
         if (f === 'in-progress' && !inProgress) continue;
         if (f === 'completed' && !done) continue;
-        if (f === 'locked' && state !== 'locked') continue;
-
-        rows.push({ lesson, state, level: lvl.level });
+        rows.push({ lesson, state: done ? 'completed' : 'unlocked', level: lvl.level });
       }
     }
 
@@ -783,19 +862,17 @@ const Learn = {
       return;
     }
 
-    list.innerHTML = rows.map(({ lesson, state }) => {
-      const icon = state === 'completed' ? '✓'
-                  : state === 'locked' ? '🔒'
-                  : '▶';
+    list.innerHTML = rows.map(({ lesson, state, level }) => {
+      const icon = state === 'completed' ? '✓' : '→';
       const tags = `
-        <span>⏱ ${esc(lesson.estimatedTime || '15 min')}</span>
-        <span>⭐ ${lesson.xpReward || 25} XP</span>`;
+        <span>Level ${level}</span>
+        <span>⏱ ${esc(lesson.estimatedTime || '15 min')}</span>`;
       return `
-        <button class="level-card ${state}" onclick="Learn.onLevelClick('${lesson.id}', '${state}')">
+        <button class="level-card ${state}" onclick="Learn.onLevelClick('${lesson.id}')">
           <div class="level-badge">${icon}</div>
           <div class="level-body">
-            <div class="level-title">${esc(lesson.title)}</div>
-            <div class="level-desc">${esc((lesson.description || lesson.topic || '').slice(0, 100))}</div>
+            <div class="level-title">${esc(lesson.topic || lesson.title)}</div>
+            <div class="level-desc">${esc((lesson.subTopic || lesson.description || '').slice(0, 100))}</div>
             <div class="level-tags">${tags}</div>
           </div>
           <div class="level-chev">›</div>
@@ -803,11 +880,7 @@ const Learn = {
     }).join('');
   },
 
-  onLevelClick(lessonId, state) {
-    if (state === 'locked') {
-      showToast('Complete earlier lessons first.', 'info');
-      return;
-    }
+  onLevelClick(lessonId) {
     this.startLesson(lessonId);
   },
 
