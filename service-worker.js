@@ -144,7 +144,7 @@ self.addEventListener('fetch', event => {
           })
           .catch(() =>
             caches.match(req).then(hit =>
-              hit || caches.match('/index.html')
+              hit || caches.match('/app.html') || caches.match('/index.html')
             )
           )
       );
@@ -250,7 +250,7 @@ self.addEventListener('notificationclick', event => {
 
   const action = event.action;
   const data = event.notification.data || {};
-  const targetUrl = data.url || '/learn.html';
+  const targetUrl = data.url || '/app.html';
 
   // 'dismiss' action just closes
   if (action === 'dismiss') return;
