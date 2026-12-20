@@ -128,7 +128,7 @@ const App={
  },
  outcomeTitle(l){return l.topic||l.title||'Continue learning'},
  abilitySummary(){
-  const p=this.profile(),s=p.skills||{};
+  const p=this.profile(),s=p.languages?.[this.lang]?.skills||p.skills||{};
   return [
    {key:'listening',name:'Listening',icon:'◖',desc:'Understanding spoken language.'},
    {key:'vocabulary',name:'Vocabulary',icon:'▤',desc:'Recognising and recalling words.'},
@@ -216,6 +216,13 @@ const App={
  toggleTheme(){const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem(CW_CONFIG.THEME_KEY,next);this.renderProfile();this.toast(next==='dark'?'Dark theme enabled':'Light theme enabled')},
  async refreshAccount(){try{const me=await Backend.me();this.user=me.user||me;Auth.setUser(this.user);await this.loadData();this.toast('Account data refreshed')}catch(e){this.toast(e.message||'Could not refresh account')}},
  logout(){Auth.clear();location.replace('/onboarding.html')},
+ startDiagnostic(){
+  const pool=this.lessons.flatMap(l=>(l.vocabulary||[]).map(v=>v)).filter(v=>v.word&&v.translation);
+  if(pool.length<3){this.saveProfile({diagnosticDone:true});return}
+  const steps=[{type:'diagIntro'}];
+  pool.slice(0,4).forEach((v,i)=>{const distractors=pool.filter(x=>x.translation!==v.translation).slice(i,i+3).map(x=>x.translation);steps.push({type:'diagnosticQuestion',item:v,options:[v.translation,...distractors].sort(()=>Math.random()-.5)})});
+  this.showActivity({title:'Quick starting check',diagnostic:true,steps});
+ },
  startLesson(id){
   const found=Curriculum.findLesson(this.curriculum,id);if(!found){this.toast('Lesson not found');return}
   const l=found.lesson,steps=[];
@@ -278,7 +285,7 @@ const App={
  },
  toggleGoal(el,g){el.classList.toggle('selected');const goals=this.profile().goals||[];const next=el.classList.contains('selected')?[...new Set([...goals,g])]:goals.filter(x=>x!==g);this.saveProfile({goals:next})},
  async playAudio(id){
-  const url=CW_CONFIG.SUPABASE_URL+'/storage/v1/object/public/'+CW_CONFIG.SUPABASE_BUCKET+'/yoruba/vocabulary/'+encodeURIComponent(id)+'.mp3';
+  const type=/-d\\d+$/i.test(id)?'dialogue':'vocabulary';const url=CW_CONFIG.SUPABASE_URL+'/storage/v1/object/public/'+CW_CONFIG.SUPABASE_BUCKET+'/'+this.lang+'/'+type+'/'+encodeURIComponent(id)+'.mp3';
   try{const a=new Audio(url);await a.play()}catch(e){this.toast('That recording is not available at this audio path.')}
  },
  toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(this.toastTimer);this.toastTimer=setTimeout(()=>el.classList.remove('show'),2800)},
