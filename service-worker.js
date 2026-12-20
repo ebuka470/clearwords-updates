@@ -7,7 +7,6 @@
 const VERSION = 'v4.0.0-local';
 const STATIC_CACHE = `cw-static-${VERSION}`;
 const RUNTIME_CACHE = `cw-runtime-${VERSION}`;
-const API_CACHE = `cw-api-${VERSION}`;
 
 // The core app shell — cached on install
 const APP_SHELL = [
@@ -33,8 +32,6 @@ const OPTIONAL_ASSETS = [
   '/practice.json'
 ];
 
-const API_ORIGIN = 'https://clearwords-backend.onrender.com';
-const SUPABASE_ORIGIN = 'https://megxgmsivslzdxaqxxpl.supabase.co';
 
 /* ============================================================
    INSTALL
@@ -99,10 +96,8 @@ self.addEventListener('activate', event => {
 
 /* ============================================================
    FETCH
-   - API calls → network only (never serve stale auth'd data)
-   - Supabase audio → cache first, fall back to network
-   - HTML/JS/CSS → stale-while-revalidate
-   - Everything else → try network, fall back to cache
+   - Same-origin app and curriculum → cache first, refresh in background
+   - No backend or account API dependencies
    ============================================================ */
 self.addEventListener('fetch', event => {
   const req = event.request;
@@ -110,30 +105,6 @@ self.addEventListener('fetch', event => {
 
   if (req.method !== 'GET') return;
   if (!url.protocol.startsWith('http')) return;
-
-  // ---------- API requests: never touch cache ----------
-  if (url.origin === API_ORIGIN) {
-    event.respondWith(fetch(req));
-    return;
-  }
-
-  // ---------- Supabase audio ----------
-  if (url.origin === SUPABASE_ORIGIN) {
-    event.respondWith(
-      caches.open(RUNTIME_CACHE).then(cache =>
-        cache.match(req).then(hit => {
-          if (hit) return hit;
-          return fetch(req).then(res => {
-            if (res.ok && (res.type === 'basic' || res.type === 'cors')) {
-              cache.put(req, res.clone());
-            }
-            return res;
-          }).catch(() => hit || new Response('', { status: 504 }));
-        })
-      )
-    );
-    return;
-  }
 
   // ---------- Same-origin ----------
   if (url.origin === self.location.origin) {
