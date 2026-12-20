@@ -1,0 +1,29 @@
+name: Validate ClearWords Stage 2
+on:
+  push:
+    branches:
+      - redesign/stage-2-personalised-learning
+  pull_request:
+    branches:
+      - main
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check v2/app.js
+          node --check v2/lesson.js
+          node --check scripts/enrich-curriculum-v2.mjs
+          node --check scripts/validate-stage2.mjs
+          node --check backend-stage2/src/models/LearnerProfile.js
+          node --check backend-stage2/src/models/AssessmentAttempt.js
+          node --check backend-stage2/src/models/SkillEvidence.js
+          node --check backend-stage2/src/routes/learner.js
+          node --check backend-stage2/src/routes/assessments.js
+      - name: Validate curriculum metadata and assessment banks
+        run: node scripts/validate-stage2.mjs
