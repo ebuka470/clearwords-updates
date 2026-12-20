@@ -4,13 +4,14 @@
    plus Web Push notifications.
    ============================================================ */
 
-const VERSION = 'v3.0.4';
+const VERSION = 'v3.1.0';
 const STATIC_CACHE = `cw-static-${VERSION}`;
 const RUNTIME_CACHE = `cw-runtime-${VERSION}`;
 const API_CACHE = `cw-api-${VERSION}`;
 
 // The core app shell — cached on install
 const APP_SHELL = [
+  '/app.html',
   '/',
   '/index.html',
   '/learn.html',
@@ -208,7 +209,7 @@ self.addEventListener('push', event => {
   let payload = {
     title: 'ClearWords',
     body: 'Time to practice!',
-    url: '/learn.html',
+    url: '/app.html',
     tag: 'cw-default'
   };
 
