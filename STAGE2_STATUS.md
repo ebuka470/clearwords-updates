@@ -5,8 +5,10 @@
 ### Learner experience
 - Separate v2 app shell at `v2/index.html`; the existing experience is not replaced.
 - Learner-first home, language selection, assessment entry, skill summary, Explore topics, goal settings, and mobile navigation.
-- Guided curriculum experience at `v2/lesson.html` with vocabulary, dialogue, mapped audio playback, and short recall practice.
+- Guided curriculum experience at `v2/lesson.html` with vocabulary, dialogue, grammar/context cards, mapped audio playback where available, and a short recall activity.
 - Existing ClearWords sign-in/onboarding remains the account entry point.
+- Language picker clearly enables only the four languages with curriculum files in this preview; Urhobo and Itsekiri are shown as not yet available.
+- Explore navigation is wired to the Explore screen; goal changes persist locally and sync when the learner is authenticated.
 
 ### Assessment and personalisation
 - Three-to-five-minute assessment entry flow with familiarity self-report.
@@ -37,4 +39,8 @@ The GitHub Actions workflow `Validate ClearWords Stage 2` checks JavaScript synt
 5. Content review is still required before v2 curriculum entries can be marked `verified`.
 
 ## Preview
-Open `v2/index.html` on this branch to inspect the redesigned learner experience. The v2 experience expects the existing ClearWords JWT in local storage for account-backed features.
+- Entry page: `v2/index.html`
+- Lesson page: `v2/lesson.html?language=yoruba`
+- Local run and scope notes: `v2/README.md`
+
+This branch is **not yet a live deployment**. Opening a GitHub source link does not run the app. A configured preview deployment for this branch is still required. The v2 experience expects the existing ClearWords JWT in local storage for account-backed features.
