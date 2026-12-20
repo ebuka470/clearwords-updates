@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f5">
+<title>ClearWords — Learn to take part</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="./index.html" aria-label="ClearWords home"><span class="brand-mark">C</span><span>ClearWords</span></a>
+  <div class="top-actions"><span id="language-label" class="language-label">Choose a language</span><button class="avatar" id="profile-button" aria-label="Profile">You</button></div>
+</header>
+<main>
+<section id="screen-home" class="screen active">
+  <div class="hero-copy"><p class="eyebrow">YOUR LANGUAGE, YOUR WAY</p><h1>Get closer to the conversations that matter.</h1><p class="muted">Build the ability to understand, respond and take part — at your pace.</p></div>
+  <div class="language-picker card"><div><p class="eyebrow">LEARNING LANGUAGE</p><h2 id="home-language">Choose your language</h2></div><button class="text-button" id="change-language">Change</button></div>
+  <section class="section-block"><div class="section-heading"><div><p class="eyebrow">YOUR NEXT STEP</p><h2 id="next-title">Find your starting point</h2></div><span class="time-pill" id="next-time">3–5 min</span></div>
+    <p id="next-description" class="muted">A short check helps ClearWords understand what you already know.</p>
+    <button class="primary-button full" id="start-assessment">Find my starting point <span aria-hidden="true">→</span></button>
+  </section>
+  <section class="section-block"><div class="section-heading"><h2>Your learning path</h2><span class="subtle" id="path-status">Not started</span></div><div id="path-card" class="path-card"><div class="path-icon">↗</div><div><h3>Built around your ability</h3><p>ClearWords will recommend what to practise as it learns what you can do.</p></div></div></section>
+  <section class="section-block"><div class="section-heading"><h2>Explore</h2><a class="text-button" href="#explore" id="explore-link">See topics</a></div><div class="topic-grid"><button class="topic-tile" data-topic="family"><span>01</span><strong>Family conversations</strong><small>Talk with the people close to you</small></button><button class="topic-tile" data-topic="everyday"><span>02</span><strong>Everyday life</strong><small>Handle real situations</small></button><button class="topic-tile" data-topic="express"><span>03</span><strong>Express yourself</strong><small>Say what you mean</small></button><button class="topic-tile" data-topic="listening"><span>04</span><strong>Understand people</strong><small>Follow natural conversations</small></button></div></section>
+</section>
+<section id="screen-language" class="screen">
+  <button class="back-link" data-back="home">← Back</button><p class="eyebrow">CHOOSE A LANGUAGE</p><h1>What language do you want to build?</h1><p class="muted">You can add another language later. Your progress stays separate for each one.</p>
+  <div id="language-options" class="language-options"></div>
+</section>
+<section id="screen-assessment" class="screen">
+  <div class="assessment-top"><button class="back-link" data-back="home">← Exit</button><span id="assessment-count" class="subtle">Starting check</span></div>
+  <div class="progress-track"><div id="assessment-progress" class="progress-fill"></div></div>
+  <div id="assessment-stage"></div>
+</section>
+<section id="screen-results" class="screen">
+  <p class="eyebrow">YOUR STARTING POINT</p><h1 id="result-title">A path that starts with you.</h1><p id="result-copy" class="muted"></p>
+  <div id="skill-summary" class="skill-summary"></div>
+  <div class="note-card"><strong>This is a starting estimate.</strong><p>Your path will keep adapting as you learn. Anything we haven't assessed stays unassessed — not a zero.</p></div>
+  <button class="primary-button full" id="finish-assessment">See my learning path →</button>
+</section>
+<section id="screen-explore" class="screen">
+  <button class="back-link" data-back="home">← Home</button><p class="eyebrow">EXPLORE</p><h1>Follow your curiosity.</h1><p class="muted">Choose a situation or skill. Exploring doesn't reset your learning path.</p><div class="topic-grid"><button class="topic-tile" data-topic="family"><span>01</span><strong>Family conversations</strong><small>Greetings, visits and catching up</small></button><button class="topic-tile" data-topic="everyday"><span>02</span><strong>Everyday life</strong><small>Food, places and plans</small></button><button class="topic-tile" data-topic="express"><span>03</span><strong>Express yourself</strong><small>Opinions, feelings and stories</small></button><button class="topic-tile" data-topic="listening"><span>04</span><strong>Listening room</strong><small>Understand what people say</small></button></div><div id="explore-result" class="note-card hidden"></div>
+</section>
+<section id="screen-profile" class="screen"><button class="back-link" data-back="home">← Home</button><p class="eyebrow">YOUR PROFILE</p><h1>Your learning belongs to you.</h1><div class="card"><label for="goal-select">Main goal</label><select id="goal-select"><option value="family_conversations">Understand and speak with family</option><option value="everyday_conversation">Everyday conversations</option><option value="confidence">Speak with more confidence</option><option value="listening">Understand faster conversations</option><option value="curiosity">Explore the language</option></select><button class="primary-button full" id="save-goal">Save goal</button></div><p class="muted small">Your profile shows learning progress, not a public score. Voice recording is not required.</p></section>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-screen="home"><span>⌂</span>Home</button><button class="nav-item" data-screen="explore"><span>⌕</span>Explore</button><button class="nav-item" data-screen="profile"><span>◉</span>You</button></nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="./app.js" defer></script>
+</body>
+</html>
