@@ -552,13 +552,13 @@ const Drill = (() => {
       <section class="practice-intro"><h1>Practice</h1><p>Work on the part of the language you want to improve.</p></section>
       <section class="practice-recommend cw-card">
         <div class="recommend-label">✦ RECOMMENDED FOR YOU</div>
-        <div class="recommend-title">Listening: common phrases</div>
-        <div class="recommend-copy">Build confidence hearing everyday expressions in ${lang}.</div>
+        <div class="recommend-title">Build a response: everyday moments</div>
+        <div class="recommend-copy">Practise choosing a natural response in everyday situations in ${lang}.</div>
         <button class="practice-start" onclick="Drill.moments()">Start →</button>
       </section>
       <h2 class="practice-section-title">Choose a skill</h2>
       <div class="practice-list cw-card">
-        <button class="practice-row" onclick="Drill.moments()"><span class="practice-icon">🎧</span><span><b>Listening</b><small>Understand spoken phrases in context</small></span><span class="practice-arrow">›</span></button>
+        <button class="practice-row" onclick="Nav.go('explore')"><span class="practice-icon">🎧</span><span><b>Listening</b><small>Find recorded words and dialogues to hear again</small></span><span class="practice-arrow">›</span></button>
         <button class="practice-row" onclick="Drill.flash()"><span class="practice-icon">▣</span><span><b>Vocabulary</b><small>Recall words and expressions you have saved</small></span><span class="practice-arrow">›</span></button>
         <button class="practice-row" onclick="${nextScene ? 'Drill.scene('+next+')' : 'Drill.moments()'}"><span class="practice-icon">↗</span><span><b>Build a response</b><small>Choose a natural response in a short situation</small></span><span class="practice-arrow">›</span></button>
         <button class="practice-row" onclick="Practice.openSpeak()"><span class="practice-icon">♩</span><span><b>Speaking (optional)</b><small>Listen and practise saying a phrase aloud</small></span><span class="practice-arrow">›</span></button>
