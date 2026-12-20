@@ -4,7 +4,7 @@
    plus Web Push notifications.
    ============================================================ */
 
-const VERSION = 'v3.0.4';
+const VERSION = 'v3.1.0';
 const STATIC_CACHE = `cw-static-${VERSION}`;
 const RUNTIME_CACHE = `cw-runtime-${VERSION}`;
 const API_CACHE = `cw-api-${VERSION}`;
@@ -14,7 +14,9 @@ const APP_SHELL = [
   '/',
   '/index.html',
   '/learn.html',
+  '/explore.html',
   '/practice.html',
+  '/progress.html',
   '/community.html',
   '/profile.html',
   '/shared.js',
