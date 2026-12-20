@@ -1199,8 +1199,9 @@ const Header = {
 
     el.innerHTML = `
       <div class="hdr-left">
+        <div class="cw-wordmark" aria-label="ClearWords">Clear<span>Words</span></div>
         <button class="lang-pill" onclick="Header.openLanguagePicker()">
-          <span>${langCfg.emoji || '📚'}</span>
+          <span>${langCfg.emoji || '◉'}</span>
           <span>${esc(langCfg.name || lang)}</span>
           <span class="chev">▾</span>
         </button>
