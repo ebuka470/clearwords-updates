@@ -1,4 +1,4 @@
-const API='https://clearwords-backend.onrender.com';
+const API='https://clearwords-stage2-api.onrender.com';
 const params=new URLSearchParams(location.search);
 const language=params.get('language')||localStorage.getItem('cw_v2_language')||'yoruba';
 const names={yoruba:'Yorùbá',igbo:'Igbo',hausa:'Hausa',pidgin:'Nigerian Pidgin',urhobo:'Urhobo',itsekiri:'Itsekiri'};
