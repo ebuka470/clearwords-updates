@@ -4,7 +4,7 @@
    plus Web Push notifications.
    ============================================================ */
 
-const VERSION = 'v3.1.0';
+const VERSION = 'v4.0.0-local';
 const STATIC_CACHE = `cw-static-${VERSION}`;
 const RUNTIME_CACHE = `cw-runtime-${VERSION}`;
 const API_CACHE = `cw-api-${VERSION}`;
@@ -12,13 +12,16 @@ const API_CACHE = `cw-api-${VERSION}`;
 // The core app shell — cached on install
 const APP_SHELL = [
   '/app.html',
+  '/data/yoruba.json',
+  '/data/igbo.json',
+  '/data/hausa.json',
+  '/data/pidgin.json',
   '/',
   '/index.html',
   '/learn.html',
   '/practice.html',
   '/community.html',
   '/profile.html',
-  '/shared.js',
   '/manifest.json',
   '/logo.png'
 ];
