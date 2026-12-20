@@ -1165,8 +1165,9 @@ function initialsOf(name) {
 const Nav = {
   TABS: {
     learn:     'learn.html',
+    explore:   'explore.html',
     practice:  'practice.html',
-    community: 'community.html',
+    progress:  'progress.html',
     profile:   'profile.html'
   },
   go(tab, params) {
@@ -1205,17 +1206,7 @@ const Header = {
         </button>
       </div>
       <div class="hdr-right">
-        <button class="icon-btn streak-btn" onclick="Nav.go('profile')" title="Streak">
-          <span class="streak-icon">🔥</span>
-          <span>${streak}</span>
-        </button>
-        <button class="icon-btn bell-btn" onclick="Header.openNotifications()" title="Notifications">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
-          <span class="notif-dot" id="cw-notif-dot" hidden></span>
-        </button>
+        <button class="cw-avatar-button" onclick="Nav.go('profile')" aria-label="Open profile">${esc((State.user?.fullName || State.user?.name || 'You').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase())}</button>
       </div>
     `;
     this.refreshNotifDot();
