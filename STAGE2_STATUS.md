@@ -1,46 +1,47 @@
 # ClearWords Stage 2 — implementation status
 
-## Included on this branch
+## Current learner experience
 
-### Learner experience
-- Separate v2 app shell at `v2/index.html`; the existing experience is not replaced.
-- Learner-first home, language selection, assessment entry, skill summary, Explore topics, goal settings, and mobile navigation.
-- Guided curriculum experience at `v2/lesson.html` with vocabulary, dialogue, grammar/context cards, mapped audio playback where available, and a short recall activity.
-- Existing ClearWords sign-in/onboarding remains the account entry point.
-- Language picker clearly enables only the four languages with curriculum files in this preview; Urhobo and Itsekiri are shown as not yet available.
-- Explore navigation is wired to the Explore screen; goal changes persist locally and sync when the learner is authenticated.
+Stage 2 is being integrated into the existing ClearWords app shell, not shipped as a separate application.
 
-### Assessment and personalisation
-- Three-to-five-minute assessment entry flow with familiarity self-report.
-- Adaptive assessment API implementation in `backend-stage2/src/routes/assessments.js`: two consecutive correct answers increase difficulty; two consecutive incorrect answers reduce it; skipped answers do not count as failures.
-- Separate estimates for listening, vocabulary, sentence construction, reading and writing. Speaking is not automatically scored.
-- Append-only skill evidence and gradual profile updates.
-- Recommendation endpoint selects the weakest sufficiently evidenced skill; insufficient evidence returns a gather-evidence recommendation.
+- The preview entry point routes to `learn.html`.
+- The Learn screen retains the existing ClearWords header, language selector, theme tokens, card styles, lesson flow, audio interactions, bottom navigation and mobile safe-area behavior.
+- A learner-selected focus (family conversations, everyday situations, speaking confidence, understanding more) is saved per language on the device.
+- The focus selector recommends an uncompleted lesson by matching the learner's focus to the curriculum's existing topic, subtopic, tags and learning objectives.
+- Lessons are explorable in any order; the previous locked-level gate has been removed from the Learn screen.
+- Practice, Community and Profile remain on the existing native ClearWords pages and navigation.
 
-### Curriculum and JSON
-- Current four-language source curriculum files were synced from the current `clearwords` main repository into this staging branch.
-- Enriched v2 copies exist for Yoruba, Igbo, Hausa and Nigerian Pidgin under `data/v2/`.
-- Stable content IDs, skill tags, difficulty, content type, review status and accepted response fields were added without changing the original language text or audio IDs.
-- Urhobo and Itsekiri assessment-bank placeholders exist, but no curriculum was invented where source content was absent.
+## Assessment and personalisation
 
-### Backend staging
-- New Mongoose models and route modules are in `backend-stage2/`.
-- Integration instructions are in `backend-stage2/INTEGRATION.md`.
-- The production `clearwords-backend` repository and Render deployment have not been modified.
+- The planned initial assessment remains 3–5 minutes, followed by continuous evidence from ordinary learning.
+- Adaptive assessment API modules are staged under `backend-stage2/`.
+- Assessment banks remain empty until questions are reviewed by competent speakers. No proficiency score is invented.
+- The current Learn-screen focus recommendation is a transparent curriculum-tag match, not an assessment result or skill score.
 
-## Validation
-The GitHub Actions workflow `Validate ClearWords Stage 2` checks JavaScript syntax and curriculum/assessment metadata. The latest run for this branch completed successfully.
+## Curriculum and JSON
 
-## Not ready to enable in production
-1. Assessment banks are intentionally empty until questions are reviewed by competent speakers. The app will not score unverified language content.
-2. Backend modules still need to be copied into and mounted in `clearwords-backend`, then tested against its actual database and deployed.
-3. The v2 app is a parallel preview, not the default PWA start page. Existing production navigation and service-worker behavior are unchanged.
-4. No automated pronunciation or speaking score is claimed.
-5. Content review is still required before v2 curriculum entries can be marked `verified`.
+- Four current source curriculum files (Yoruba, Igbo, Hausa and Nigerian Pidgin) are available in the repository.
+- Enriched copies exist under `data/v2/`.
+- Stable content IDs, skill tags, difficulty, content type, review status and accepted response fields were added without changing original language text or audio IDs.
+- Urhobo and Itsekiri assessment placeholders exist; no missing curriculum was invented.
 
-## Preview
-- Entry page: `v2/index.html`
-- Lesson page: `v2/lesson.html?language=yoruba`
-- Local run and scope notes: `v2/README.md`
+## Backend staging
 
-This branch is **not yet a live deployment**. Opening a GitHub source link does not run the app. A configured preview deployment for this branch is still required. The v2 experience expects the existing ClearWords JWT in local storage for account-backed features.
+- Stage 2 models and route modules are staged under `backend-stage2/`.
+- A separate Render preview service was created. It still requires a dedicated staging database and JWT secret before authenticated API testing.
+- Production `clearwords-backend`, its database and production deployment have not been modified.
+
+## Validation and preview
+
+- GitHub Actions validation for the latest UI commit completed successfully.
+- Vercel preview deployment is READY.
+- Canonical preview: `https://clearwords-versions.vercel.app`.
+- The preview is isolated from production. A READY deployment and static validation do not replace a real signed-in device test.
+- The standalone `v2/index.html` entry now redirects to the native Learn experience; it is not the active app shell.
+
+## Remaining work
+
+1. Test the redesigned Learn screen on a signed-in mobile session.
+2. Complete staging backend environment configuration and test API behavior separately.
+3. Populate and linguistically review assessment items before enabling the diagnostic.
+4. Add skill-level adaptive routing only after verified assessment evidence exists.
