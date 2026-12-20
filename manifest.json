@@ -1,7 +1,7 @@
 {
   "name": "ClearWords — Learn through real conversations",
   "short_name": "ClearWords",
-  "description": "Learn Yorùbá, Igbo, Hausa and Nigerian Pidgin with Timmy — your cousin who's a few steps ahead on the same road.",
+  "description": "Build the ability to understand and take part in real conversations.",
   "start_url": "/app.html",
   "scope": "/",
   "display": "standalone",
@@ -67,7 +67,7 @@
       "name": "Profile",
       "short_name": "Profile",
       "description": "Your progress and settings",
-      "url": "/profile.html"
+      "url": "/app.html"
     }
   ],
   "prefer_related_applications": false,
