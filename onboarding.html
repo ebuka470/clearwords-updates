@@ -621,7 +621,7 @@ const Onb = {
     State.setTheme(State.theme);
 
     if (Auth.isLoggedIn()) {
-      location.replace('learn.html');
+      location.replace('app.html');
       return;
     }
 
@@ -970,7 +970,7 @@ const Onb = {
       try { localStorage.removeItem('cw_onboarding_partial'); } catch {}
       showToast('Welcome to ClearWords! 🎉', 'success');
 
-      setTimeout(() => { location.replace('learn.html'); }, 400);
+      setTimeout(() => { location.replace('app.html'); }, 400);
     } catch (err) {
       console.error('Signup failed:', err);
       btn.disabled = false;
@@ -1020,7 +1020,7 @@ const Onb = {
       const res = await cwLogin(email, password);
       if (!res || !res.token) throw new Error('Unexpected login response');
       showToast('Welcome back!', 'success');
-      setTimeout(() => { location.replace('learn.html'); }, 300);
+      setTimeout(() => { location.replace('app.html'); }, 300);
     } catch (err) {
       console.error('Login failed:', err);
       btn.disabled = false;
