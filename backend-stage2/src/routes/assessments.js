@@ -11,7 +11,7 @@ import SkillEvidence from '../models/SkillEvidence.js';
 const router = express.Router();
 router.use(authenticateUser, resolveProfile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BANK_DIR = path.resolve(__dirname, '../../../data/assessment');
+const BANK_DIR = path.resolve(__dirname, '../../data/assessment');
 const LANGUAGES = new Set(['yoruba','igbo','hausa','pidgin','urhobo','itsekiri']);
 const SKILLS = ['listening','vocabulary','sentence_construction','speaking','reading','writing'];
 function readBank(language) {
