@@ -157,8 +157,9 @@ const App={
  },
  setExploreFilter(f){this.exploreFilter=f;this.renderExplore()},
  openTopic(name){
-  const matched=this.lessons.filter(l=>(l.topic+' '+l.title+' '+l.description).toLowerCase().includes(name.split(' ')[0].toLowerCase()));
-  const items=matched.length?matched:this.lessons.slice(0,8);
+  const key=name.toLowerCase().split(' ')[0];
+  const matched=this.lessons.filter(l=>(l.topic+' '+l.title+' '+l.description).toLowerCase().includes(key));
+  const items=matched;
   this.showActivity({title:name,kind:'topic',steps:[{type:'topic',name,items}]});
  },
  renderPractice(){
@@ -248,7 +249,7 @@ const App={
   else if(step.type==='dialogue'){const d=step.item;html=`<div class="eyebrow">IN CONVERSATION</div><div class="word-panel"><div class="term" style="font-size:23px">${this.esc(d.text||d.line||d.yoruba||d.igbo||'')}</div><div class="translation">${this.esc(d.translation||d.meaning||'')}</div></div>${d.speaker?'<p class="muted small">Speaker: '+this.esc(d.speaker)+'</p>':''}${d.audioId?'<button class="btn secondary full" onclick="App.playAudio(\''+this.js(d.audioId)+'\')">▶ Play recording</button>':''}`;}
   else if(step.type==='grammar'){const g=step.item;html=`<div class="eyebrow">CONTEXT</div><h1>${this.esc(g.concept||g.title||'Language pattern')}</h1><p class="muted">${this.esc(g.explanation||g.description||'')}</p>${(g.examples||[]).map(x=>'<div class="skill-tile" style="margin-top:9px"><b>'+this.esc(x.pattern||x.example||'')+'</b><p>'+this.esc(x.translation||x.meaning||'')+'</p></div>').join('')}`;}
   else if(step.type==='exercise'){const e=step.item;html=`<div class="eyebrow">TRY IT</div><h1>${this.esc(e.question||e.prompt||'Check your understanding')}</h1><p class="muted">${this.esc(e.instruction||'Choose or write your response.')}</p>${(e.options||[]).map((o,i)=>'<button class="option" onclick="App.selectOption(this,'+i+')">'+this.esc(typeof o==='string'?o:o.text||o.label||'')+'</button>').join('')}`;}
-  else if(step.type==='topic'){html=`<div class="eyebrow">EXPLORE</div><h1>${this.esc(step.name)}</h1><p class="muted">Browse relevant lessons from your selected language.</p><div class="list-card">${step.items.map(l=>'<button class="row-card" onclick="App.closeOverlay();App.startLesson(\''+this.js(l.id)+'\')"><div class="row-icon">▤</div><div class="row-copy"><b>'+this.esc(l.title)+'</b><small>'+this.esc(l.description||l.topic||'Lesson')+'</small></div><span class="chev">›</span></button>').join('')}</div>`;}
+  else if(step.type==='topic'){html=`<div class="eyebrow">EXPLORE</div><h1>${this.esc(step.name)}</h1><p class="muted">Browse relevant lessons from your selected language.</p>${step.items.length?'<div class="list-card">'+step.items.map(l=>'<button class="row-card" onclick="App.closeOverlay();App.startLesson(\''+this.js(l.id)+'\')"><div class="row-icon">▤</div><div class="row-copy"><b>'+this.esc(l.title)+'</b><small>'+this.esc(l.description||l.topic||'Lesson')+'</small></div><span class="chev">›</span></button>').join('')+'</div>':'<div class="empty">No matching lessons are available in this language yet. Try another topic or browse the full curriculum.</div>'}`;}
   else if(step.type==='info')html=`<div class="eyebrow">PRACTICE</div><h1>${this.esc(step.title)}</h1><p class="muted">${this.esc(step.text)}</p>`;
   else if(step.type==='chooseLanguage')html=`<div class="eyebrow">LANGUAGE</div><h1>What do you want to learn?</h1><p class="muted">Choose the language for this learning space. You can switch again later.</p>${step.choices.map(c=>'<button class="option" onclick="App.chooseLanguage(\''+c.key+'\')">'+this.esc(c.name)+(c.key===this.lang?' · Current':'')+'</button>').join('')}`;
   else if(step.type==='goals')html=`<div class="eyebrow">YOUR GOALS</div><h1>What would you like to do?</h1><p class="muted">Choose the outcomes that matter most to you.</p>${step.choices.map(c=>'<button class="option '+((this.profile().goals||[]).includes(c)?'selected':'')+'" onclick="App.toggleGoal(this,\''+this.js(c)+'\')">'+this.esc(c)+'</button>').join('')}`;
