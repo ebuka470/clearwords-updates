@@ -471,6 +471,47 @@ img, svg { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ClearWords visual refresh — shared native navigation and palette */
+:root{--brand:#0050C8!important;--brand-rgb:0,80,200!important;--bg:#F6F0E2!important;--card:#FFFFFF!important;--bg-elev:#FFFFFF!important;--text:#1C1E21!important;--text-2:#6B6F76!important;--text-3:#9298A0!important;--border:#E5E1D8!important;--border-strong:#D8D1C5!important}
+[data-theme="dark"]{--brand:#70A5FF!important;--brand-rgb:112,165,255!important;--bg:#11151B!important;--bg-elev:#1A2028!important;--card:#1A2028!important;--text:#F4F2ED!important;--text-2:#AAB1BA!important;--text-3:#818A95!important;--border:#303945!important;--border-strong:#3A4653!important}
+#cw-header{border-bottom:0!important;background:var(--bg)!important;backdrop-filter:none!important}
+#cw-bottom-nav{height:76px!important;align-items:center!important;padding:7px 9px calc(7px + env(safe-area-inset-bottom,0px))!important;background:color-mix(in srgb,var(--card) 96%,transparent)!important;backdrop-filter:blur(16px)!important;border-top:1px solid var(--border)!important;box-shadow:0 -4px 18px rgba(28,30,33,.035)!important}
+#cw-bottom-nav .tab{min-height:58px!important;gap:2px!important;padding:5px 3px!important;font-size:11px!important;font-weight:600!important;color:var(--text-2)!important}
+#cw-bottom-nav .tab svg{width:26px!important;height:26px!important;display:block!important;stroke-width:2.35!important}
+#cw-bottom-nav .tab.active{color:#0050C8!important;font-weight:800!important}
+[data-theme="dark"] #cw-bottom-nav .tab.active{color:#70A5FF!important}
+
+/* Learn home — photo-led recommendation */
+.learn-home{padding-bottom:28px}
+.greeting{padding:20px 2px 18px}
+.greeting h1{font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.65px}
+.greeting p{font-size:14px;color:var(--text-2);margin-top:7px}
+.next-card{overflow:hidden;background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:0 3px 14px rgba(28,30,33,.055);margin-bottom:22px}
+.next-image{height:158px;background:#d6c7ad center 48%/cover no-repeat;position:relative}
+.next-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.14))}
+.next-content{padding:13px 15px 15px}
+.next-eyebrow{display:inline-flex;background:#BCEFD9;color:#145C43;font-size:10px;font-weight:850;letter-spacing:.06em;padding:5px 9px;border-radius:999px;margin-bottom:8px}
+.next-title{font-size:20px;line-height:1.22;font-weight:800;letter-spacing:-.35px}
+.next-desc{font-size:14px;color:var(--text-2);line-height:1.42;margin-top:5px}
+.next-meta{display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:10px;margin-top:12px;font-size:11.5px;color:var(--text-2)}
+.next-action{width:100%;height:46px;border-radius:999px;background:#0050C8;color:white;font-size:15px;font-weight:750;margin-top:13px}
+.abilities-block{padding:0 1px;margin-top:8px}
+.abilities-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
+.abilities-head h2{font-size:18px;letter-spacing:-.25px}
+.abilities-head button{color:#0050C8;font-size:12px;font-weight:750}
+.ability-row{display:flex;align-items:center;gap:11px;padding:8px 0}
+.ability-icon{width:26px;text-align:center;font-size:24px;font-weight:800}
+.ability-icon.blue{color:#0050C8}
+.ability-copy{flex:1;min-width:0}
+.ability-copy b{font-size:13.5px}
+.ability-track{height:6px;background:var(--border);border-radius:8px;margin-top:5px;overflow:hidden}
+.ability-track i{display:block;width:0;height:100%;background:#15966D;border-radius:8px}
+.ability-state{font-size:11px;color:var(--text-2);background:#F0F0EE;padding:6px 9px;border-radius:999px;white-space:nowrap}
+[data-theme=dark] .ability-state{background:#29313B}
+.explore-entry{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;margin-top:18px;padding:14px 15px;background:var(--card);border:1px solid var(--border);border-radius:15px}
+.explore-entry b{display:block;font-size:14px}.explore-entry small{display:block;color:var(--text-2);font-size:12px;margin-top:2px}.entry-arrow{font-size:25px;color:var(--text-2)}
+.recent-block{margin-top:24px}.recent-empty{padding:15px;background:var(--card);border:1px solid var(--border);border-radius:14px;color:var(--text-2);font-size:13px}
 </style>
 <style id="cw-modern-system">
 :root{--brand:#0050C8;--brand-rgb:0,80,200;--bg:#F6F0E2;--bg-elev:#fff;--card:#fff;--text:#1C1E21;--text-2:#6B6F76;--text-3:#92969C;--border:#E5E1D8;--border-strong:#D4CFC2;--gold:#E8B33C;--green:#3EDCA1}
@@ -489,69 +530,31 @@ img, svg { display: block; max-width: 100%; }
 
 <header id="cw-header"></header>
 
-<main class="page">
+<main class="page learn-home">
   <div class="greeting">
     <h1 id="hello">Good evening</h1>
-    <p id="hello-sub">Build the ability to understand more and join in.</p>
+    <p id="hello-sub">Your next step is ready.</p>
   </div>
-
-  <div class="stat-row">
-    <div class="stat-tile"><div class="stat-ico">🔥</div><div class="stat-val" id="l-streak">0</div><div class="stat-lbl">Day streak</div></div>
-    <div class="stat-tile"><div class="stat-ico">⭐</div><div class="stat-val" id="l-xp">0</div><div class="stat-lbl">Total XP</div></div>
-    <div class="stat-tile"><div class="stat-ico">🧭</div><div class="stat-val" id="l-level">1</div><div class="stat-lbl">Level</div></div>
-  </div>
-
-  <div id="heritage-nudge"></div>
-
-  <div class="card card-tint-primary continue-card" id="continue-card">
-    <div class="skel skel-row w-40"></div>
-    <div class="skel skel-row w-70"></div>
-    <div class="skel skel-block" style="margin-top: 12px;"></div>
-  </div>
-
-  <div class="card" id="progress-card">
-    <div class="skel skel-row w-40"></div>
-    <div class="skel skel-block" style="margin-top: 12px; height: 8px;"></div>
-  </div>
-
-  <section class="card focus-card" aria-label="Your learning focus">
-    <div class="focus-heading">What would you like to feel more confident doing?</div>
-    <p class="focus-copy">Choose what matters to you. ClearWords will suggest a relevant lesson, while keeping every lesson open to explore.</p>
-    <div class="focus-options" id="focus-options">
-      <button class="focus-option" data-focus="family" onclick="Learn.setFocus('family')">Family conversations</button>
-      <button class="focus-option" data-focus="everyday" onclick="Learn.setFocus('everyday')">Everyday situations</button>
-      <button class="focus-option" data-focus="speaking" onclick="Learn.setFocus('speaking')">Speaking confidence</button>
-      <button class="focus-option" data-focus="understanding" onclick="Learn.setFocus('understanding')">Understand more</button>
-    </div>
-    <div class="focus-footnote" id="focus-footnote">You can change this whenever your priorities change.</div>
+  <section class="next-card" id="continue-card">
+    <div class="next-image"></div>
+    <div class="next-content"><div class="next-eyebrow">YOUR NEXT STEP</div><div class="next-title">Getting your next activity ready…</div></div>
   </section>
-
-  <button class="custom-trigger" onclick="document.getElementById('level-list').scrollIntoView({behavior:'smooth',block:'start'})">
-    <span class="left">⌕ <span>Explore all lessons</span></span>
-    <span style="color: var(--text-3); font-size: 20px;">›</span>
-  </button>
-
-  <div class="section-h">Explore your language</div>
-  <p class="explore-copy">No fixed order. Choose a topic that feels useful today.</p>
-  <div class="chip-row" id="level-filters">
-    <button class="chip active" data-f="all">All lessons</button>
-    <button class="chip" data-f="in-progress">Up next</button>
-    <button class="chip" data-f="completed">Completed</button>
-  </div>
-
-  <div class="level-list set-group" id="level-list">
-    <div class="card" style="margin:0;border:none;box-shadow:none"><div class="skel skel-row w-40"></div><div class="skel skel-row w-70"></div></div>
-    <div class="card" style="margin:0;border:none;box-shadow:none"><div class="skel skel-row w-40"></div><div class="skel skel-row w-70"></div></div>
-    <div class="card" style="margin:0;border:none;box-shadow:none"><div class="skel skel-row w-40"></div><div class="skel skel-row w-70"></div></div>
-  </div>
+  <section class="abilities-block" aria-label="Your abilities">
+    <div class="abilities-head"><h2>Your abilities</h2><button onclick="Nav.go('progress')">View details <span>›</span></button></div>
+    <div class="ability-row"><span class="ability-icon blue">◖</span><div class="ability-copy"><b>Listening</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
+    <div class="ability-row"><span class="ability-icon blue">▤</span><div class="ability-copy"><b>Vocabulary</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
+    <div class="ability-row"><span class="ability-icon blue">♩</span><div class="ability-copy"><b>Speaking</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
+  </section>
+  <button class="explore-entry" onclick="Nav.go('explore')"><span><b>Explore something else</b><small>Find words, situations and conversations</small></span><span class="entry-arrow">›</span></button>
+  <section class="recent-block"><div class="abilities-head"><h2>Recently practised</h2><button onclick="Nav.go('progress')">See all <span>›</span></button></div><div id="recent-activity" class="recent-empty">Your recent learning will appear here.</div></section>
 </main>
 
-<nav id="cw-bottom-nav">
- <button class="tab active" onclick="Nav.go('learn')"><span>⌂</span><span>Learn</span></button>
- <button class="tab " onclick="Nav.go('explore')"><span>⌕</span><span>Explore</span></button>
- <button class="tab " onclick="Nav.go('practice')"><span>◉</span><span>Practice</span></button>
- <button class="tab " onclick="Nav.go('progress')"><span>▥</span><span>Progress</span></button>
- </nav>
+<nav id="cw-bottom-nav" aria-label="Main navigation">
+<button class="tab active" onclick="Nav.go('learn')" aria-label="Learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Learn</span></button>
+<button class="tab " onclick="Nav.go('explore')" aria-label="Explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Explore</span></button>
+<button class="tab " onclick="Nav.go('practice')" aria-label="Practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6M8 6v12M12 9v6M16 4v16M20 8v8"/></svg><span>Practice</span></button>
+<button class="tab " onclick="Nav.go('progress')" aria-label="Progress"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span>Progress</span></button>
+</nav>
 
 <div id="lesson-flow">
   <div class="lesson-topbar">
