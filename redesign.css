@@ -1,0 +1,32 @@
+/* ClearWords redesign system — v1 */
+:root{--cw-blue:#0050C8;--cw-blue-deep:#003E9C;--cw-green:#3EDCA1;--cw-canvas:#F6F0E2;--cw-surface:#fff;--cw-ink:#1C1E21;--cw-muted:#6B6F76;--cw-border:#E5E1D8;--cw-brown:#8C6849;--cw-radius:16px;--cw-shadow:0 3px 16px rgba(35,32,25,.055)}
+[data-theme="dark"]{--cw-blue:#70A5FF;--cw-blue-deep:#4E87E8;--cw-green:#49D5A0;--cw-canvas:#11151B;--cw-surface:#1A2028;--cw-ink:#F4F2ED;--cw-muted:#AAB1BA;--cw-border:#303945;--cw-brown:#C4A17F;--cw-shadow:0 3px 16px rgba(0,0,0,.2)}
+html,body{background:var(--cw-canvas)!important;color:var(--cw-ink)!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
+#cw-header{min-height:60px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:calc(9px + env(safe-area-inset-top,0px)) 17px 9px!important;background:var(--cw-canvas)!important;border:0!important;box-shadow:none!important}
+#cw-header .hdr-left{display:flex;align-items:center;gap:10px;min-width:0}
+#cw-header .cw-wordmark{font-size:19px;font-weight:800;letter-spacing:-.65px;white-space:nowrap;color:var(--cw-blue)}
+#cw-header .cw-wordmark span{color:#269B70}
+#cw-header .lang-pill{padding:7px 10px!important;border:1px solid var(--cw-border)!important;border-radius:20px!important;background:var(--cw-surface)!important;font-size:12px!important;font-weight:650!important;gap:5px}
+#cw-header .hdr-right{display:flex;align-items:center}
+#cw-header .cw-avatar-button{width:36px!important;height:36px!important;border-radius:50%!important;background:#D7E6D9!important;color:#24583D!important;border:2px solid var(--cw-surface)!important;font-weight:750!important;overflow:hidden}
+#cw-bottom-nav{position:fixed!important;z-index:50!important;left:0;right:0;bottom:0;height:calc(70px + env(safe-area-inset-bottom,0px))!important;display:flex!important;align-items:center!important;justify-content:space-around!important;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px))!important;background:var(--cw-surface)!important;border-top:1px solid var(--cw-border)!important;box-shadow:0 -4px 18px rgba(30,35,45,.035)!important}
+#cw-bottom-nav .tab{flex:1;min-width:0;min-height:56px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;padding:3px 2px!important;background:transparent!important;border:0!important;color:var(--cw-muted)!important;font-size:10px!important;font-weight:600!important;line-height:1.15!important}
+#cw-bottom-nav .tab svg{width:25px!important;height:25px!important;display:block!important;stroke-width:2.25!important}
+#cw-bottom-nav .tab.active{color:var(--cw-blue)!important}
+#cw-bottom-nav .tab.active span{font-weight:750!important}
+.page{max-width:560px!important;margin:0 auto!important;padding:15px 16px 26px!important}
+.page h1,.page .title{font-size:27px!important;line-height:1.15!important;letter-spacing:-.7px!important;font-weight:760!important;color:var(--cw-ink)!important}
+.page h2,.page .section{font-size:18px!important;letter-spacing:-.25px!important;font-weight:700!important;color:var(--cw-ink)!important}
+.page p,.page .intro{color:var(--cw-muted)!important}
+.cw-card{background:var(--cw-surface);border:1px solid var(--cw-border);border-radius:19px;box-shadow:var(--cw-shadow)}
+.cw-primary{min-height:46px;border:0;border-radius:13px;background:var(--cw-blue);color:#fff;font-size:14px;font-weight:700;padding:0 18px}
+.cw-secondary{min-height:44px;border:1px solid var(--cw-border);border-radius:13px;background:var(--cw-surface);color:var(--cw-ink);font-weight:650;padding:0 16px}
+.cw-row{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;border-bottom:1px solid var(--cw-border);color:var(--cw-ink);text-align:left}
+.cw-row:last-child{border-bottom:0}
+.cw-row .cw-row-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(0,80,200,.08);color:var(--cw-blue);font-size:18px;flex:0 0 36px}
+.cw-row .cw-row-copy{flex:1;min-width:0}
+.cw-row b{display:block;font-size:14px;font-weight:700}
+.cw-row small{display:block;margin-top:3px;color:var(--cw-muted);font-size:12px;line-height:1.35}
+.cw-row .cw-arrow{font-size:22px;color:var(--cw-muted)}
+button{touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
