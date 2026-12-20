@@ -271,7 +271,7 @@ body{-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
 .flash-switch:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){.flash-card{transition:none}}
 
-</style>
+:root{--brand:#0050C8!important;--brand-rgb:0,80,200!important;--bg:#F6F0E2!important;--card:#fff!important;--bg-elev:#fff!important;--text:#1C1E21!important;--text-2:#6B6F76!important;--text-3:#9298A0!important;--border:#E5E1D8!important}[data-theme="dark"]{--brand:#70A5FF!important;--brand-rgb:112,165,255!important;--bg:#11151B!important;--card:#1A2028!important;--text:#F4F2ED!important;--text-2:#AAB1BA!important;--border:#303945!important}#cw-header{border-bottom:0!important;background:var(--bg)!important}#cw-bottom-nav{height:76px!important;align-items:center!important;padding:7px 9px calc(7px + env(safe-area-inset-bottom,0px))!important;background:var(--card)!important;border-top:1px solid var(--border)!important}#cw-bottom-nav .tab{min-height:58px!important;gap:2px!important;padding:5px 3px!important;font-size:11px!important;font-weight:600!important;color:var(--text-2)!important}#cw-bottom-nav .tab svg{width:26px!important;height:26px!important;display:block!important;stroke-width:2.35!important}#cw-bottom-nav .tab.active{color:#0050C8!important}[data-theme="dark"] #cw-bottom-nav .tab.active{color:#70A5FF!important}</style>
 <style id="cw-modern-system">
 :root{--brand:#0050C8;--brand-rgb:0,80,200;--bg:#F6F0E2;--bg-elev:#fff;--card:#fff;--text:#1C1E21;--text-2:#6B6F76;--text-3:#92969C;--border:#E5E1D8;--border-strong:#D4CFC2;--gold:#E8B33C;--green:#3EDCA1}
 [data-theme="dark"]{--brand:#4B8CFF;--brand-rgb:75,140,255;--bg:#11151B;--bg-elev:#191F27;--card:#1A2028;--text:#F4F2ED;--text-2:#AAB1BA;--text-3:#7C8793;--border:#303945;--border-strong:#46515E}
@@ -294,12 +294,7 @@ body{-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
   <div id="home-root"><div class="modal-loading">Loading…</div></div>
 </main>
 
-<nav id="cw-bottom-nav">
- <button class="tab " onclick="Nav.go('learn')"><span>⌂</span><span>Learn</span></button>
- <button class="tab " onclick="Nav.go('explore')"><span>⌕</span><span>Explore</span></button>
- <button class="tab active" onclick="Nav.go('practice')"><span>◉</span><span>Practice</span></button>
- <button class="tab " onclick="Nav.go('progress')"><span>▥</span><span>Progress</span></button>
- </nav>
+<nav id="cw-bottom-nav" aria-label="Main navigation"><button class="tab " onclick="Nav.go('learn')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Learn</span></button><button class="tab " onclick="Nav.go('explore')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Explore</span></button><button class="tab active" onclick="Nav.go('practice')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6M8 6v12M12 9v6M16 4v16M20 8v8"/></svg><span>Practice</span></button><button class="tab " onclick="Nav.go('progress')"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg><span>Progress</span></button></nav>
 
 <div id="drill-view"><div class="dr-wrap"><div class="chat-topbar"><button class="chat-back" onclick="Drill.exit()" aria-label="Back">‹</button><div class="chat-name"><span id="dr-title">Practice</span></div></div><div class="dr-body" id="dr-body"></div></div></div>
 
