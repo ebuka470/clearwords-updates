@@ -541,9 +541,9 @@ img, svg { display: block; max-width: 100%; }
   </section>
   <section class="abilities-block" aria-label="Your abilities">
     <div class="abilities-head"><h2>Your abilities</h2><button onclick="Nav.go('progress')">View details <span>›</span></button></div>
-    <div class="ability-row"><span class="ability-icon blue">◖</span><div class="ability-copy"><b>Listening</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
-    <div class="ability-row"><span class="ability-icon blue">▤</span><div class="ability-copy"><b>Vocabulary</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
-    <div class="ability-row"><span class="ability-icon blue">♩</span><div class="ability-copy"><b>Speaking</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
+    <div class="ability-row"><span class="ability-icon blue">🎧</span><div class="ability-copy"><b>Listening</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
+    <div class="ability-row"><span class="ability-icon blue">📖</span><div class="ability-copy"><b>Vocabulary</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
+    <div class="ability-row"><span class="ability-icon blue">🎙</span><div class="ability-copy"><b>Speaking</b><div class="ability-track"><i></i></div></div><span class="ability-state">Not assessed</span></div>
   </section>
   <button class="explore-entry" onclick="Nav.go('explore')"><span><b>Explore something else</b><small>Find words, situations and conversations</small></span><span class="entry-arrow">›</span></button>
   <section class="recent-block"><div class="abilities-head"><h2>Recently practised</h2><button onclick="Nav.go('progress')">See all <span>›</span></button></div><div id="recent-activity" class="recent-empty">Your recent learning will appear here.</div></section>
@@ -710,22 +710,7 @@ const Learn = {
 
   renderProgressSkeleton() {
     const cont = document.getElementById('continue-card');
-    const prog = document.getElementById('progress-card');
-    cont.innerHTML = `
-      <div class="continue-row">
-        <div class="continue-emoji">📖</div>
-        <div class="continue-body">
-          <div class="continue-eyebrow">Continue journey</div>
-          <div class="continue-title" id="continue-title">Loading…</div>
-          <div class="continue-desc" id="continue-desc">&nbsp;</div>
-        </div>
-      </div>`;
-    prog.innerHTML = `
-      <div class="progress-head">
-        <div class="progress-lang">📚 <span id="pc-lang">—</span></div>
-        <div class="progress-lvl" id="pc-lvl">—</div>
-      </div>
-      <div class="progress-track"><div class="progress-fill" id="pc-fill" style="width: 0%"></div></div>`;
+    if (cont) cont.innerHTML = '<div class="next-image"></div><div class="next-content"><div class="next-eyebrow">YOUR NEXT STEP</div><div class="next-title">Getting your next activity ready…</div></div>';
   },
 
   render() {
@@ -862,13 +847,8 @@ const Learn = {
   },
 
   showCurriculumError() {
-    document.getElementById('continue-card').innerHTML = `
-      <div class="empty-note">
-        <strong>Couldn't load your lessons.</strong>
-        <button class="btn" style="margin-top: 14px;" onclick="location.reload()">Retry</button>
-      </div>`;
-    document.getElementById('progress-card').style.display = 'none';
-    document.getElementById('level-list').innerHTML = '';
+    const cont = document.getElementById('continue-card');
+    if (cont) cont.innerHTML = '<div class="next-content"><div class="next-title">Couldn’t load your learning path.</div><div class="next-desc">Check your connection and try again.</div><button class="next-action" onclick="location.reload()">Retry</button></div>';
   },
 
   /* ============================================================
