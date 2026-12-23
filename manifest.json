@@ -1,14 +1,14 @@
 {
-  "name": "ClearWords — Learn Nigerian Languages",
+  "name": "ClearWords — Learn through real conversations",
   "short_name": "ClearWords",
-  "description": "Learn Yorùbá, Igbo, Hausa and Nigerian Pidgin with Timmy — your cousin who's a few steps ahead on the same road.",
-  "start_url": "/learn.html",
+  "description": "Build the ability to understand and take part in real conversations.",
+  "start_url": "/app.html",
   "scope": "/",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#FAF7F2",
-  "theme_color": "#2E8B57",
+  "theme_color": "#F6F0E2",
   "categories": ["education", "lifestyle", "productivity"],
   "lang": "en",
   "dir": "ltr",
@@ -49,25 +49,25 @@
       "name": "Learn",
       "short_name": "Learn",
       "description": "Continue your lessons",
-      "url": "/learn.html"
+      "url": "/app.html"
     },
     {
-      "name": "Practice with Timmy",
-      "short_name": "Timmy",
-      "description": "Chat with Timmy",
-      "url": "/practice.html"
+      "name": "Practice",
+      "short_name": "Practice",
+      "description": "Build your language skills",
+      "url": "/app.html"
     },
     {
-      "name": "Community",
-      "short_name": "Community",
-      "description": "Pods and language exchange",
-      "url": "/community.html"
+      "name": "Explore",
+      "short_name": "Explore",
+      "description": "Explore language topics",
+      "url": "/app.html"
     },
     {
       "name": "Profile",
       "short_name": "Profile",
       "description": "Your progress and settings",
-      "url": "/profile.html"
+      "url": "/app.html"
     }
   ],
   "prefer_related_applications": false,
